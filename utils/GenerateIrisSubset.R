@@ -7,6 +7,12 @@ iris1 <- iris %>%
 ggplot(iris1,aes(x=Petal.Length,y=Petal.Width,colour=Species))+
   geom_point()
 
+iris1 <- iris1 %>%
+          mutate(Iris_Class=ifelse(Species=="setosa",0,ifelse(Species=="versicolor",1,2))) %>%
+          select(Iris_Class,Species,Petal.Length,Petal.Width)
+
+write_csv(iris1,"datasets/synthetic/IRIS_All_Data.csv")
+
 # separate into two classes to have a very clear partition
 
 iris2 <- iris1 %>%
